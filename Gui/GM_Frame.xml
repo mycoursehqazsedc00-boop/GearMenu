@@ -1,5 +1,5 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-  <Include file="GM_Templates.xml"/>
+  <!-- GM_Templates.xml is already included by GM_Options.xml (loaded prior in GearMenu.toc) -->
 
   <!-- MainFrame -->
   <Frame name="GM_MainFrame" toplevel="true" frameStrata="LOW" enableMouse="true" movable="true" parent="UIParent" hidden="false">
