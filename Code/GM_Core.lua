@@ -44,7 +44,11 @@ function me.RegisterEvents()
   -- register to player login event also fires on /reload
   this:RegisterEvent("PLAYER_LOGIN")
   -- register to inventory changed - fires for each change in the inventory
-  this:RegisterEvent("UNIT_INVENTORY_CHANGED")
+  if this.RegisterUnitEvent then
+    this:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
+  else
+    this:RegisterEvent("UNIT_INVENTORY_CHANGED")
+  end
   -- fires when the cooldown for an action bar item begins or ends
   this:RegisterEvent("ACTIONBAR_UPDATE_COOLDOWN")
   -- fires when the player leaves combat status
@@ -65,6 +69,7 @@ function me.RegisterEvents()
   ]]--
   pcall(this.RegisterEvent, this, "PLAYER_EQUIPMENT_CHANGED")
   pcall(this.RegisterEvent, this, "BAG_UPDATE_DELAYED")
+  pcall(this.RegisterEvent, this, "GET_ITEM_INFO_RECEIVED")
 end
 
 --[[
@@ -97,6 +102,11 @@ function me.OnEvent()
   elseif event == "BAG_UPDATE_DELAYED" or event == "BAG_UPDATE" then
     me.logger.LogEvent(me.tag, event)
     me.ScheduleInventoryRefresh()
+  elseif event == "GET_ITEM_INFO_RECEIVED" then
+    local slotFrame = getglobal(GM_CONSTANTS.ELEMENT_SLOT_FRAME)
+    if slotFrame and slotFrame:IsVisible() then
+      me.ScheduleInventoryRefresh()
+    end
   elseif event == "SPELL_CAST_EVENT" then
     -- Nampower: arg1=success (1), arg5=itemId (0 if not an item cast)
     if arg1 == 1 and arg5 and arg5 ~= 0 then

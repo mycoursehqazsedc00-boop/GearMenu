@@ -89,6 +89,11 @@ end
   @return {string | nil}
 ]]--
 function me.GetItemIdBySlot(slotId)
+  if type(GetInventoryItemID) == "function" then
+    local numId = GetInventoryItemID("player", slotId)
+    return numId and tostring(numId) or nil
+  end
+
   local itemLink = GetInventoryItemLink("player", slotId)
 
   if itemLink then
